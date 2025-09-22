@@ -1,0 +1,25 @@
+{
+	"name": "electron1-by-traversymedia",
+	"version": "1.0.0",
+	"description": "A desktop application made with Electron to resize images",
+	"productName": "Image Resizer",
+	"main": "main.js",
+	"scripts": {
+		"start": "electron ."
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/duglikespiano/dugsnotes-electron1-by-traversymedia.git"
+	},
+	"author": "dug",
+	"license": "ISC",
+	"bugs": {
+		"url": "https://github.com/duglikespiano/dugsnotes-electron1-by-traversymedia/issues"
+	},
+	"homepage": "https://github.com/duglikespiano/dugsnotes-electron1-by-traversymedia#readme",
+	"dependencies": {
+		"electron": "^38.1.2",
+		"resize-img": "^2.0.0",
+		"toastify-js": "^1.12.0"
+	}
+}
