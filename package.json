@@ -5,7 +5,7 @@
 	"productName": "Image Resizer",
 	"main": "main.js",
 	"scripts": {
-		"start": "export NODE_ENV=development && electron ."
+		"start": "export NODE_ENV=development && npx electronmon ."
 	},
 	"repository": {
 		"type": "git",
