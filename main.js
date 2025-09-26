@@ -1,5 +1,5 @@
 const path = require('path');
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, Menu } = require('electron');
 
 const isMac = process.platform === 'darwin';
 const isDev = process.env.NODE_ENV === 'development';
@@ -20,8 +20,13 @@ function createMainWindow() {
 	mainWindow.loadFile(path.join(__dirname, './renderer/index.html'));
 }
 
+// Create main window
 app.whenReady().then(() => {
 	createMainWindow();
+
+	// Implement menu
+	const mainMenu = Menu.buildFromTemplate(menu);
+	Menu.setApplicationMenu(mainMenu);
 
 	app.on('active', () => {
 		if (BrowserWindow.length === 0) {
@@ -29,6 +34,23 @@ app.whenReady().then(() => {
 		}
 	});
 });
+
+// Menu template
+const menu = [
+	// {
+	// 	role: 'fileMenu',
+	// },
+	{
+		label: 'File',
+		submenu: [
+			{
+				label: 'Quit',
+				click: () => app.quit(),
+				accelerator: 'CmdOrCtrl+W',
+			},
+		],
+	},
+];
 
 app.on('window-all-closed', () => {
 	if (!isMac) {
