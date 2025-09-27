@@ -20,6 +20,16 @@ function createMainWindow() {
 	mainWindow.loadFile(path.join(__dirname, './renderer/index.html'));
 }
 
+function createAboutWindow() {
+	const aboutWindow = new BrowserWindow({
+		title: 'About Image Resizer',
+		width: 450,
+		minWidth: 450,
+		height: 450,
+	});
+	aboutWindow.loadFile(path.join(__dirname, './renderer/about.html'));
+}
+
 // Create main window
 app.whenReady().then(() => {
 	createMainWindow();
@@ -44,6 +54,7 @@ const menu = [
 					submenu: [
 						{
 							label: 'About',
+							click: createAboutWindow,
 						},
 					],
 				},
@@ -59,6 +70,7 @@ const menu = [
 					submenu: [
 						{
 							label: 'About',
+							click: createAboutWindow,
 						},
 					],
 				},
