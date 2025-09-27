@@ -37,19 +37,33 @@ app.whenReady().then(() => {
 
 // Menu template
 const menu = [
-	// {
-	// 	role: 'fileMenu',
-	// },
+	...(isMac
+		? [
+				{
+					label: app.name,
+					submenu: [
+						{
+							label: 'About',
+						},
+					],
+				},
+		  ]
+		: []),
 	{
-		label: 'File',
-		submenu: [
-			{
-				label: 'Quit',
-				click: () => app.quit(),
-				accelerator: 'CmdOrCtrl+W',
-			},
-		],
+		role: 'fileMenu',
 	},
+	...(!isMac
+		? [
+				{
+					label: 'Help',
+					submenu: [
+						{
+							label: 'About',
+						},
+					],
+				},
+		  ]
+		: []),
 ];
 
 app.on('window-all-closed', () => {
