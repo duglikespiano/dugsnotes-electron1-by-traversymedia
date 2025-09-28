@@ -7,7 +7,7 @@ const isDev = process.env.NODE_ENV === 'development';
 function createMainWindow() {
 	const mainWindow = new BrowserWindow({
 		title: 'Image Resizer',
-		width: isDev ? 1200 : 500,
+		width: isDev ? 900 : 500,
 		minWidth: 450,
 		height: 600,
 	});
