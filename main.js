@@ -10,6 +10,11 @@ function createMainWindow() {
 		width: isDev ? 900 : 500,
 		minWidth: 450,
 		height: 600,
+		webPreferences: {
+			contextIsolation: true,
+			nodeIntegration: true,
+			preload: path.join(__dirname, 'preload.js'),
+		},
 	});
 
 	// Open devtools if in dev env
