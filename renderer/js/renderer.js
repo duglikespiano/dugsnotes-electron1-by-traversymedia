@@ -29,18 +29,26 @@ function loadImage(e) {
 function sendImage(e) {
 	e.preventDefault();
 
-	const width = widthInput.value;
-	const height = heightInput.value;
-
 	if (!img.files[0]) {
 		alertError('Please upload an image');
 		return;
 	}
 
-	if (width === '' || height === '') {
-		alertError('Please fill in a height and width');
+	if (widthInput.value === '' || heightInput.value === '') {
+		alertError('Please enter a width and height');
 		return;
 	}
+
+	// Electron adds a bunch of extra properties to the file object including the path
+	const imgPath = webUtils.getFilePath(img.files[0]);
+	const width = widthInput.value;
+	const height = heightInput.value;
+
+	ipcRenderer.send('image:resize', {
+		imgPath,
+		height,
+		width,
+	});
 }
 
 // Make sure file is image
