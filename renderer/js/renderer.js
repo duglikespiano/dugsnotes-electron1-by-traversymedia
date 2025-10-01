@@ -5,9 +5,6 @@ const filename = document.querySelector('#filename');
 const widthInput = document.querySelector('#width');
 const heightInput = document.querySelector('#height');
 
-// Data comes from preload.js through contextBridge
-console.log(versions.node());
-
 function loadImage(e) {
 	const file = e.target.files[0];
 	if (!isFileImage(file)) {
@@ -24,6 +21,7 @@ function loadImage(e) {
 		console.log('success');
 		form.style.display = 'block';
 		filename.innerHTML = file.name;
+		outputPath.innerHTML = path.join(os.homedir(), 'imageresizer');
 	}
 }
 
