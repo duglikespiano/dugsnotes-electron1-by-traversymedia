@@ -15,7 +15,7 @@
 
 - 프로젝트명 : dugsnotes_electron1_by_traversymedia
 - 관련URL : https://youtu.be/ML743nrkMHw?si=GBtgPJbuwpIapU43
-- 기간 : 2025.09.22 - 진행중
+- 기간 : 2025.09.22 - 2025.12.21
 - 인원 : 1인
 - 기술스택 : </br>
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=HTML5&logoColor=white">

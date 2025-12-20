@@ -15,7 +15,7 @@
 
 - Project タイトル : dugsnotes_electron1_by_traversymedia
 - 関連 URL : https://youtu.be/ML743nrkMHw?si=GBtgPJbuwpIapU43
-- 期間 : 2025.09.22 - 進行中
+- 期間 : 2025.09.22 - 2025.12.21
 - 人員 : 1 人
 - 技術スタック : </br>
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=HTML5&logoColor=white">
