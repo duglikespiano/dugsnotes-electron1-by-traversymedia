@@ -5,24 +5,52 @@ const filename = document.querySelector('#filename');
 const widthInput = document.querySelector('#width');
 const heightInput = document.querySelector('#height');
 
+// Show where resized images will be saved
+api.getOutputPath().then((dir) => {
+	outputPath.textContent = dir;
+});
+
 function loadImage(e) {
 	const file = e.target.files[0];
-	if (!isFileImage(file)) {
-		alertError('Please select an image');
-	} else {
-		// Get original dimensions
-		const image = new Image();
-		image.src = URL.createObjectURL(file);
-		image.onload = function () {
-			widthInput.value = this.width;
-			heightInput.value = this.height;
-		};
 
-		alertSuccess('success');
-		form.style.display = 'block';
-		filename.innerHTML = file.name;
-		outputPath.innerHTML = path.join(os.homedir(), 'imageresizer');
+	// User cancelled the file picker
+	if (!file) {
+		return;
 	}
+
+	if (!isFileImage(file)) {
+		alertError('Please select a JPG, PNG or BMP image');
+		resetForm();
+		return;
+	}
+
+	// Get original dimensions
+	const image = new Image();
+	const objectUrl = URL.createObjectURL(file);
+	image.onload = function () {
+		widthInput.value = this.naturalWidth;
+		heightInput.value = this.naturalHeight;
+		URL.revokeObjectURL(objectUrl);
+
+		alertSuccess('Image loaded');
+		form.style.display = 'block';
+		filename.textContent = file.name;
+	};
+	image.onerror = function () {
+		URL.revokeObjectURL(objectUrl);
+		alertError('Could not read this image');
+		resetForm();
+	};
+	image.src = objectUrl;
+}
+
+// Clear the selection so a rejected file can't be submitted
+function resetForm() {
+	img.value = '';
+	form.style.display = '';
+	filename.textContent = '';
+	widthInput.value = '';
+	heightInput.value = '';
 }
 
 // Send image data to main
@@ -34,31 +62,32 @@ function sendImage(e) {
 		return;
 	}
 
+	const width = Number(widthInput.value);
+	const height = Number(heightInput.value);
+
 	if (widthInput.value === '' || heightInput.value === '') {
 		alertError('Please enter a width and height');
 		return;
 	}
 
-	// Electron adds a bunch of extra properties to the file object including the path
-	const imgPath = webUtils.getFilePath(img.files[0]);
-	const width = widthInput.value;
-	const height = heightInput.value;
+	if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0) {
+		alertError('Width and height must be whole numbers greater than 0');
+		return;
+	}
 
-	ipcRenderer.send('image:resize', {
-		imgPath,
-		height,
-		width,
-	});
+	const imgPath = api.getFilePath(img.files[0]);
+
+	api.resizeImage({ imgPath, width, height });
 }
 
-// Make sure file is image
+// Make sure file is an image resize-img can handle
 function isFileImage(file) {
-	const acceptedImageTypes = ['image/gif', 'image/png', 'image/jpeg', 'image/jpg'];
-	return file && acceptedImageTypes.includes(file['type']);
+	const acceptedImageTypes = ['image/png', 'image/jpeg', 'image/bmp'];
+	return file && acceptedImageTypes.includes(file.type);
 }
 
 function alertError(message) {
-	Toastify.toast({
+	Toastify({
 		text: message,
 		duration: 5000,
 		close: false,
@@ -67,11 +96,11 @@ function alertError(message) {
 			color: 'white',
 			textAlign: 'center',
 		},
-	});
+	}).showToast();
 }
 
 function alertSuccess(message) {
-	Toastify.toast({
+	Toastify({
 		text: message,
 		duration: 5000,
 		close: false,
@@ -80,8 +109,16 @@ function alertSuccess(message) {
 			color: 'white',
 			textAlign: 'center',
 		},
-	});
+	}).showToast();
 }
+
+api.onResizeDone(({ filename }) => {
+	alertSuccess(`Image resized: ${filename}`);
+});
+
+api.onResizeError(({ message }) => {
+	alertError(message);
+});
 
 img.addEventListener('change', loadImage);
 form.addEventListener('submit', sendImage);

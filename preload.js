@@ -1,27 +1,16 @@
-const os = require('os');
-const path = require('path');
-const { webUtils } = require('electron');
-const Toastify = require('toastify-js');
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
 
-const { contextBridge, ipcRenderer } = require('electron');
+// Subscribe to a main-process event; returns a function that removes the listener
+function subscribe(channel, callback) {
+	const listener = (e, ...args) => callback(...args);
+	ipcRenderer.on(channel, listener);
+	return () => ipcRenderer.removeListener(channel, listener);
+}
 
-contextBridge.exposeInMainWorld('os', {
-	homedir: () => os.homedir(),
-});
-
-contextBridge.exposeInMainWorld('path', {
-	join: (...args) => path.join(...args),
-});
-
-contextBridge.exposeInMainWorld('Toastify', {
-	toast: (options) => Toastify(options).showToast(),
-});
-
-contextBridge.exposeInMainWorld('ipcRenderer', {
-	send: (channel, data) => ipcRenderer.send(channel, data),
-	on: (channel, func) => ipcRenderer.on(channel, (e, ...args) => func(...args)),
-});
-
-contextBridge.exposeInMainWorld('webUtils', {
+contextBridge.exposeInMainWorld('api', {
+	getOutputPath: () => ipcRenderer.invoke('app:get-output-path'),
 	getFilePath: (file) => webUtils.getPathForFile(file),
+	resizeImage: (options) => ipcRenderer.send('image:resize', options),
+	onResizeDone: (callback) => subscribe('image:done', callback),
+	onResizeError: (callback) => subscribe('image:error', callback),
 });

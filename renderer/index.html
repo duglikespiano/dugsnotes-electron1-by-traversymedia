@@ -8,7 +8,9 @@
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="../node_modules/toastify-js/src/toastify.css" />
 		<link rel="stylesheet" href="css/style.css" />
+		<script src="../node_modules/toastify-js/src/toastify.js" defer></script>
 		<script src="js/renderer.js" defer></script>
 		<title>Image Resizer</title>
 	</head>
@@ -20,7 +22,7 @@
 				>
 					<img src="./images/logo.svg" width="32" />
 					<span class="mt-2 leading-normal">Select an image to resize</span>
-					<input id="img" type="file" class="hidden" />
+					<input id="img" type="file" accept="image/png,image/jpeg,image/bmp" class="hidden" />
 				</label>
 			</div>
 
@@ -31,6 +33,8 @@
 					<input
 						type="number"
 						name="width"
+						min="1"
+						step="1"
 						id="width"
 						class="mt-1 block w-80 m-auto p-3 shadow-sm border-gray-300 rounded-md"
 						placeholder="Width"
@@ -42,6 +46,8 @@
 					<input
 						type="number"
 						name="height"
+						min="1"
+						step="1"
 						id="height"
 						class="mt-1 block w-80 m-auto p-3 shadow-sm border-gray-300 rounded-md"
 						placeholder="Height"
@@ -60,9 +66,8 @@
 			</form>
 
 			<p class="text-white text-lg text-center font-mono mt-6"><strong>File: </strong><span id="filename"></span></p>
-			<!-- Delete hardcoded path -->
 			<p class="text-white text-lg text-center font-mono mt-2">
-				<strong>Output: </strong><span id="output-path">C:\\Users\brad\imageshrink</span>
+				<strong>Output: </strong><span id="output-path"></span>
 			</p>
 		</div>
 	</body>
